@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>네이비즘 레이아웃 뼈대</title>
+    <style>
+      /* 기본 여백 및 폰트 설정 */
+      body {
+        font-family: 'Malgun Gothic', sans-serif;
+        background-color: #ffffff;
+        margin: 0;
+        padding: 20px;
+      }
+
+      /* ✅ 수정됨: 전체 컨테이너 가로 사이즈 조절 (698 + 20 + 336 = 1054px) */
+      .container {
+        width: 1054px;
+        margin: 0 auto;
+        display: flex;
+        gap: 20px; /* 왼쪽과 오른쪽 사이 간격 */
+      }
+
+      /* 왼쪽 메인 영역 가로 698px 고정 */
+      .left-col {
+        width: 698px;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      /* ✅ 수정됨: 오른쪽 사이드바 영역 가로 336px 고정 */
+      .right-col {
+        width: 336px;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      /* 나중에 이미지를 넣을 빈 직사각형(박스) 공통 스타일 */
+      .box {
+        border: none;
+        background-color: transparent; /* 이미지가 채워질 거라 배경색 투명하게 처리 */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #888888;
+        font-size: 14px;
+        box-sizing: border-box;
+        border-radius: 9px;
+      }
+
+      /* 왼쪽 영역 개별 박스 높이 및 색상 */
+      .top-bar {
+        height: 116px;
+        background-color: #ffea8d;
+      }
+      .ad-banner-2 {
+        height: 90px;
+      }
+      .link-list {
+        height: 620px;
+      }
+
+      /* 검은색 안내 문구 스타일 */
+      .black-intro {
+        letter-spacing: -2px;
+        background-color: #000000;
+        color: #ffff00;
+        padding-left: 10px;
+        padding-right: 10px;
+        padding-bottom: 5px;
+        padding-top: 5px;
+        border-radius: 8px;
+        font-size: 20px;
+        font-weight: 600;
+        width: fit-content;
+      }
+
+      /* ⏰ 시간 텍스트 스타일 */
+      .time-display {
+        font-size: 53.3333px;
+        font-weight: bold;
+        color: #ff6815;
+        letter-spacing: -9px;
+        margin: 10px 0;
+        text-shadow: rgb(80, 80, 80) -0.5px -0.5px 0.5px;
+        font-family: '맑은 고딕', arial, 굴림;
+      }
+
+      /* ✅ 수정됨: 오른쪽 영역 개별 박스 높이 적용 */
+      .ad-sidebar {
+        height: 280px;
+      }
+      .btn-green {
+        height: 84.8px;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .btn-black {
+        height: 50px;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .chat-list {
+        height: 500px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="left-col">
+        <div class="box top-bar" style="padding: 0">
+          <img
+            src="yellow.png"
+            alt="상단 검색바"
+            style="width: 100%; height: 100%; object-fit: contain"
+          />
+        </div>
+        <div class="box ad-banner-1">
+          <img
+            src="top_2.png"
+            alt="광고배너"
+            style="width: 100%; height: 100%; object-fit: contain"
+          />
+        </div>
+
+        <div>
+          <div class="black-intro">
+            어서 와 . . . 쓸데없지만 아무나 다 알려준다는 표준시간부터 보여줄게
+            . . .
+          </div>
+
+          <div class="time-display" id="currentTimeText">
+            2026년 03월 30일 15시 02분 12초
+          </div>
+          <div style="font-size: 13px; color: #666; margin-top: -5px">
+            정확한 시간 표시를 위해
+            <span style="color: #ff6518">새로고침</span>을 해주세요
+          </div>
+        </div>
+
+        <div
+          class="box"
+          style="
+            height: 80px;
+            border-top: none;
+            border-left: none;
+            border-right: none;
+          "
+        >
+          <img
+            src="middle_1.png"
+            alt="상단 검색바"
+            style="width: 100%; height: 100%; object-fit: contain"
+          />
+        </div>
+        <div class="box ad-banner-2">
+          <img
+            src="middle_2_3.png"
+            alt="상단 검색바"
+            style="width: 100%; height: 100%; object-fit: contain"
+          />
+        </div>
+        <div class="box link-list">
+          <img
+            src="bottom.png"
+            alt="상단 검색바"
+            style="width: 100%; height: 100%; object-fit: contain"
+          />
+        </div>
+      </div>
+
+      <div class="right-col">
+        <div class="box ad-sidebar">
+          <img
+            src="right_1.png"
+            alt="우측 큰 광고 영역"
+            style="width: 100%; height: 100%; object-fit: contain"
+          />
+        </div>
+        <div class="box btn-green">
+          <img
+            src="right_2_1.png"
+            alt="네이버에서 네이비즘 버튼"
+            style="width: 100%; height: 100%; object-fit: contain"
+          />
+        </div>
+        <div class="box btn-black">
+          <img
+            src="right_3.png"
+            alt="성공을 기원해보자 버튼"
+            style="width: 100%; height: 100%; object-fit: contain"
+          />
+        </div>
+        <div class="box chat-list">
+          <img
+            src="right_4.png"
+            alt="실시간 댓글 리스트 영역"
+            style="width: 100%; height: 100%; object-fit: contain"
+          />
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

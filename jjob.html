@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>네이비즘 서버시간</title>
+    <style>
+      body {
+        font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        background-color: #fff;
+      }
+      .container {
+        width: 1000px;
+        margin-top: 20px;
+      }
+
+      /* 상단 메뉴 및 검색바 */
+      .top-menu {
+        background-color: #ffea8d;
+        padding: 10px;
+        font-size: 12px;
+        font-weight: bold;
+        color: #333;
+        display: flex;
+        gap: 10px;
+      }
+      .search-area {
+        display: flex;
+        align-items: center;
+        background-color: #ffea8d;
+        padding: 15px 10px;
+        gap: 10px;
+        border-bottom: 1px solid #ddd;
+        margin-bottom: 20px; /* 추가: 검색창과 아래 광고 사이의 간격 */
+      }
+      .search-input {
+        flex: 1;
+        padding: 10px;
+        font-size: 16px;
+        border: 2px solid #555;
+        border-radius: 5px;
+      }
+      .fight-btn {
+        background-color: #f05032;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      /* 메인 레이아웃 (좌측 시간 / 우측 광고) */
+      .main-content {
+        display: flex;
+        /* margin-top: 20px; 삭제됨 (위쪽 여백 중복 방지) */
+        gap: 20px;
+      }
+
+      /* 좌측 시간 영역 */
+      .left-section {
+        flex: 7;
+      }
+      .black-bubble {
+        display: inline-block;
+        background-color: black;
+        color: rgb(251, 248, 52);
+        padding: 7px 8px;
+        font-size: 20px;
+        font-weight: bold;
+        border-radius: 5px;
+        margin-bottom: 10px;
+        margin-top: 17px;
+      }
+      .time-display {
+        font-size: 53px;
+        font-weight: 900;
+        color: #ff631b;
+        letter-spacing: -8px;
+        margin: 10px 0;
+      }
+      .subtitle {
+        font-size: 18px;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 20px;
+      }
+      .options {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-size: 12px;
+        color: #555;
+      }
+      .alarm-btn {
+        background-color: #666;
+        color: white;
+        padding: 5px 15px;
+        border: none;
+        font-size: 12px;
+      }
+
+      /* 하단 실시간 검색어 가짜 영역 */
+      .trending-list {
+        margin-top: 50px;
+      }
+      .trending-item {
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+      .highlight {
+        background-color: #fce883;
+      }
+      .red-text {
+        color: #d32f2f;
+      }
+
+      /* 우측 사이드바 영역 */
+      .right-section {
+        flex: 3;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      /* 광고 이미지 삽입 위치 */
+      .ad-placeholder {
+        width: 100%;
+        height: 250px;
+        background-color: #f0f0f0;
+        border: 2px dashed #ccc;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #888;
+        font-size: 14px;
+        text-align: center;
+        overflow: hidden;
+      }
+      .ad-placeholder_1 {
+        width: 100%;
+        height: 75px;
+        background-color: #f0f0f0;
+        border: 2px dashed #ccc;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #888;
+        font-size: 14px;
+        text-align: center;
+        overflow: hidden;
+      }
+      .ad-placeholder img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .green-button-container {
+        background-color: #4ec34e;
+        padding: 12px;
+        border-radius: 10px;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .inner-white-box {
+        background-color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 10px 40px;
+        box-sizing: border-box;
+        border: none;
+      }
+      .btn-text-black {
+        color: #000;
+        font-size: 20px;
+        font-weight: bold;
+        white-space: nowrap;
+      }
+      .black-btn {
+        background-color: #000;
+        color: white;
+        text-align: center;
+        padding: 15px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="main-content">
+        <div class="left-section">
+          <div class="top-menu">
+            <span>표준시간</span> <span>네이비즘 댓글</span>
+            <span>키워드티켓</span> <span>포도알 만들기</span>
+            <span>티켓팅 연습게임</span>
+          </div>
+          <div class="search-area">
+            <div
+              style="
+                background: black;
+                color: white;
+                padding: 5px;
+                border-radius: 50%;
+              "
+            >
+              🕒
+            </div>
+            <input type="text" class="search-input" value="Are you ready? :)" />
+            <button class="fight-btn">Fight!</button>
+          </div>
+
+          <div class="ad-placeholder_1">
+            캡처한 상단 상단 광고<br />이미지 삽입 공간
+          </div>
+          <div class="black-bubble">
+            어서 와 ... 쓸데없지만 아무나 다 알려준다는 표준시간부터 보여줄게
+            ...
+          </div>
+
+          <div class="time-display">2026년 03월 28일 15시 31분 58초</div>
+
+          <div class="subtitle">
+            온국민의 서버시간 네이비즘이 정확한 표준시간을 알려드립니다
+          </div>
+
+          <div class="options">
+            <button class="alarm-btn">
+              정각 알람을 듣고 싶으면 클릭해 주세요
+            </button>
+            <label><input type="checkbox" /> 빨간색 싫어</label>
+            <label><input type="checkbox" /> 날짜 제거</label>
+            <label><input type="checkbox" /> 밀리초 보기</label>
+          </div>
+
+          <div class="trending-list">
+            <div style="font-size: 12px; color: #666; margin-bottom: 10px">
+              현재 접속자들이 확인중인 곳... 함께 하고 싶으면 클릭~
+            </div>
+            <div class="trending-item highlight">
+              진리의 서버시간 네이비즘 : 표준시간 (90)
+            </div>
+            <div class="trending-item red-text">키움 9위 (37)</div>
+            <div class="trending-item red-text">준혁아 돌아오라고 (12)</div>
+          </div>
+        </div>
+        <div class="right-section">
+          <div class="ad-placeholder">
+            캡처한 우측 상단 광고<br />이미지 삽입 공간
+          </div>
+          <div class="green-button-container">
+            <div class="inner-white-box">
+              <span class="btn-text-black">네이버에서 네이비즘</span>
+            </div>
+          </div>
+
+          <div class="black-btn">성공을 기원해보자!</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
